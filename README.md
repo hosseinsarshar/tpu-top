@@ -23,7 +23,7 @@ A terminal dashboard for Google Cloud TPUs. It gives you real-time visibility in
 *   **History graphs**: TensorCore utilization, duty cycle and HBM (averaged over all chips), plus host CPU and RAM. Graphs use braille dots for a sharper, longer history; press `g` for solid blocks.
 *   **Processes**: Which PIDs hold the TPUs (one row per process, with all of its chips, e.g. `TPU 0-3`), plus processes that are busy on the CPU. Shows user, CPU, memory and the full command. Sortable.
 *   **TPU hardware info**: VMEM, HBM, memory bandwidth, peak ops, SparseCore details and more. Press `i`.
-*   **Themes**: Open the command palette with `ctrl+p` and pick "Change theme". The metric colors stay the same in every theme.
+*   **Themes**: Press `t` to pick a theme with a live preview, or start with one, e.g. `tpu-top --theme dracula`. The metric colors stay the same in every theme.
 *   **Adaptive layout**: The screen rearranges itself for small or large terminals.
 
 ## Calculations Explained
@@ -97,6 +97,7 @@ tpu-top
 | Option | Description |
 | --- | --- |
 | `-n`, `--interval SECONDS` | Time between updates (default: `0.5`). |
+| `-t`, `--theme NAME` | Color theme to start with, e.g. `dracula`, `nord`, `tokyo-night` or `textual-light` (default: `tpu-top`). Same as `TPU_TOP_THEME=NAME`. |
 | `--mock` | Show simulated data, so you can try it without a TPU. Same as `TPU_TOP_MOCK=1`. |
 | `-V`, `--version` | Print the version and exit. |
 
@@ -110,6 +111,7 @@ If `tpu-info` is not installed, `tpu-top` starts with mock data and shows a **MO
 | `p` or `space` | Pause or resume updates. |
 | `s` | Change the process sort order: device, CPU, memory, PID. You can also click a column header. |
 | `g` | Switch the graph style: braille dots or solid blocks. |
+| `t` | Change the color theme, with a live preview. |
 | `↑` `↓` `PgUp` `PgDn` | Scroll the process list. |
 | `ctrl+p` | Open the command palette (for example, to change the theme). |
 | `?` | Show the help. |
