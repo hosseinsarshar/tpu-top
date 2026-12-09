@@ -9,7 +9,7 @@ A terminal dashboard for Google Cloud TPUs. It gives you real-time visibility in
 [![Python versions](https://img.shields.io/pypi/pyversions/tpu-top.svg)](https://pypi.org/project/tpu-top/)
 [GitHub Repository](https://github.com/hosseinsarshar/tpu-top) | [PyPI Project](https://pypi.org/project/tpu-top/)
 
-![tpu-top UI](https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/image.png)
+![tpu-top UI](https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/image.png?v=2)
 
 ## Project Overview
 
