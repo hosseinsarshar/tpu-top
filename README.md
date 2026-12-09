@@ -17,6 +17,7 @@ A terminal dashboard for Google Cloud TPUs. It gives you real-time visibility in
 
 ### What You Can See
 
+*   **Header**: The TPU type, the chip count and the host name, followed by the installed `jax`, `libtpu` and `tpu-info` versions (`—` means not installed). On a narrow terminal, the least important parts are hidden first.
 *   **Per-chip gauges**: HBM usage, TensorCore utilization and duty cycle for every chip, with a short trend line under each gauge.
 *   **Active HLO ops**: The HLO op and computation each core is running right now (TensorCores and SparseCores).
 *   **History graphs**: TensorCore utilization, duty cycle and HBM (averaged over all chips), plus host CPU and RAM. Graphs use braille dots for a sharper, longer history; press `g` for solid blocks.

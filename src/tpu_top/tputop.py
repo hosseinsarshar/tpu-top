@@ -3,7 +3,7 @@ import os
 import socket
 import threading
 import time
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import psutil
 from rich.console import Group
@@ -22,6 +22,7 @@ from tpu_top.metrics import MetricsCollector, HAS_TPU_INFO
 from tpu_top.state import MetricsHistory
 from tpu_top.theme import THEME_NAME, TPU_TOP_THEME, Palette, build_palette
 from tpu_top.ui import GIB, build_process_rows, make_device_table, make_info_sheet
+from tpu_top.versions import package_version, stack_versions
 from tpu_top.widgets import (
     HeaderBar,
     HelpScreen,
@@ -36,12 +37,7 @@ PROCESSES_MIN_ROWS = 12
 
 
 def _package_version(name: str) -> str:
-    try:
-        import importlib.metadata
-
-        return importlib.metadata.version(name)
-    except Exception:
-        return "--"
+    return package_version(name) or "--"
 
 
 class MetricsReady(Message):
@@ -207,22 +203,9 @@ class TpuTopApp(App):
         self.theme = self.initial_theme if self.initial_theme in self.available_themes else THEME_NAME
         self.theme_changed_signal.subscribe(self, lambda _theme: self._apply_palette())
 
-        # Set up versions for header
-        try:
-            import libtpu
-
-            self.libtpu_version = getattr(libtpu, "__version__", None) or _package_version("libtpu")
-        except ImportError:
-            self.libtpu_version = "--"
-
-        try:
-            import tpu_info
-
-            self.tpu_info_version = getattr(tpu_info, "__version__", None) or _package_version("tpu-info")
-        except ImportError:
-            self.tpu_info_version = "--"
-
-        self.tpu_top_version = _package_version("tpu-top")
+        # Software versions for the header.
+        self.stack_versions = stack_versions()
+        self.tpu_top_version = package_version("tpu-top") or ""
 
         self.tpu_topology = os.environ.get("TPU_ACCELERATOR_TYPE")
         if self.tpu_topology:
@@ -354,24 +337,16 @@ class TpuTopApp(App):
             summary = f"{chips} chip{'s' if chips != 1 else ''}"
             if cores != chips:
                 summary += f" · {cores} cores"
-        versions: List[Tuple[str, str]] = [
-            (name, version)
-            for name, version in (
-                ("libtpu", self.libtpu_version),
-                ("tpu-info", self.tpu_info_version),
-                ("tpu-top", self.tpu_top_version),
-            )
-            if version and version != "--"
-        ]
         self.header_bar.show(
             self.palette,
             topology=self.tpu_topology,
             summary=summary,
             host=self.host_name,
-            versions=versions,
+            versions=self.stack_versions,
             state=self._state,
             mock=self.use_mock,
             interval=self.interval,
+            app_version=self.tpu_top_version,
         )
 
     def _render_devices(self) -> None:

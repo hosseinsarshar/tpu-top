@@ -27,6 +27,89 @@ from tpu_top.ui import (
 )
 
 
+def header_texts(
+    palette: Palette,
+    width: int,
+    topology: str,
+    summary: str,
+    host: str,
+    versions: Sequence[Tuple[str, Optional[str]]],
+    state: str,
+    mock: bool,
+    interval: float = 0.0,
+    app_version: str = "",
+) -> Tuple[Text, Text]:
+    """The left and right parts of the header, for a bar ``width`` cells wide.
+
+    The left part names the TPU, the host and the software versions next to
+    it (``—`` when a package is not installed). When the bar is too narrow,
+    whole parts are dropped instead of cutting words, least important first:
+    the tpu-top version, the chip summary, the software versions (from the
+    end), then the host name. ``width <= 0`` keeps everything.
+    """
+    p = palette
+    brand = Text.assemble(
+        (" ◆ tpu-top ", f"bold {p.background} on {p.primary}"),
+        "  ",
+        (topology, f"bold {p.text}"),
+    )
+
+    status = Text()
+    if mock:
+        status.append(" MOCK DATA ", style=f"bold {p.background} on {p.warn}")
+        status.append("  ")
+    if state == "paused":
+        status.append("❚❚ paused", style=f"bold {p.warn}")
+    elif state == "error":
+        status.append("● no data", style=f"bold {p.bad}")
+    elif state == "starting":
+        status.append("● starting", style=f"bold {p.muted}")
+    else:
+        status.append("● live", style=f"bold {p.good}")
+        if interval:
+            status.append(f" {interval:g}s", style=p.faint)
+
+    # Optional parts, most important first.
+    optional: List[Tuple[str, Text]] = []
+    if host:
+        optional.append(("host", Text.assemble(("  │  ", p.faint), (host, p.muted))))
+    for i, (name, version) in enumerate(versions):
+        optional.append(
+            (
+                f"version:{name}",
+                Text.assemble(
+                    ("  │  " if i == 0 else "  ", p.faint),
+                    (f"{name} ", p.faint),
+                    (version or "—", p.muted if version else p.faint),
+                ),
+            )
+        )
+    if summary:
+        optional.append(("summary", Text(f"  {summary}", style=p.muted)))
+    if app_version:
+        optional.append(("app", Text.assemble(("tpu-top ", p.faint), (f"{app_version}  ", p.muted))))
+
+    used = brand.cell_len + status.cell_len + 3  # Keep a small gap between the two parts.
+    parts: Dict[str, Text] = {}
+    for key, part in optional:
+        if width > 0 and used + part.cell_len > width:
+            break
+        parts[key] = part
+        used += part.cell_len
+
+    left = Text(no_wrap=True, overflow="ellipsis")
+    left.append_text(brand)
+    for key in ["summary", "host"] + [f"version:{name}" for name, _ in versions]:
+        if key in parts:
+            left.append_text(parts[key])
+
+    right = Text(no_wrap=True, justify="right")
+    if "app" in parts:
+        right.append_text(parts["app"])
+    right.append_text(status)
+    return left, right
+
+
 class HeaderBar(Static):
     """One-line title bar: what is being monitored, versions and live status."""
 
@@ -44,41 +127,24 @@ class HeaderBar(Static):
         topology: str,
         summary: str,
         host: str,
-        versions: Sequence[Tuple[str, str]],
+        versions: Sequence[Tuple[str, Optional[str]]],
         state: str,
         mock: bool,
         interval: float = 0.0,
+        app_version: str = "",
     ) -> None:
-        p = palette
-        left = Text(no_wrap=True, overflow="ellipsis")
-        left.append(" ◆ tpu-top ", style=f"bold {p.background} on {p.primary}")
-        left.append("  ")
-        left.append(topology, style=f"bold {p.text}")
-        if summary:
-            left.append(f"  {summary}", style=p.muted)
-        if host:
-            left.append("  │  ", style=p.faint)
-            left.append(host, style=p.muted)
-
-        right = Text(no_wrap=True, justify="right")
-        if self.size.width >= 120:  # Versions are the first thing to go on narrow screens.
-            for name, version in versions:
-                right.append(f"{name} ", style=p.faint)
-                right.append(f"{version}  ", style=p.muted)
-        if mock:
-            right.append(" MOCK DATA ", style=f"bold {p.background} on {p.warn}")
-            right.append("  ")
-        if state == "paused":
-            right.append("❚❚ paused", style=f"bold {p.warn}")
-        elif state == "error":
-            right.append("● no data", style=f"bold {p.bad}")
-        elif state == "starting":
-            right.append("● starting", style=f"bold {p.muted}")
-        else:
-            right.append("● live", style=f"bold {p.good}")
-            if interval:
-                right.append(f" {interval:g}s", style=p.faint)
-
+        left, right = header_texts(
+            palette,
+            self.size.width,
+            topology=topology,
+            summary=summary,
+            host=host,
+            versions=versions,
+            state=state,
+            mock=mock,
+            interval=interval,
+            app_version=app_version,
+        )
         grid = Table.grid(expand=True, padding=(0, 1))
         grid.add_column(ratio=1, no_wrap=True, overflow="ellipsis")
         grid.add_column(no_wrap=True, justify="right")
