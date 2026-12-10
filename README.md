@@ -129,7 +129,7 @@ python -m unittest discover tests
 
 ## tpu-top at Conferences
 
-We are excited that `tpu-top` was part of the TorchTPU demos at PyTorch Conference and TorchTPU Dev Day 2026. The demos served PyTorch models with SGLang and vLLM on a Cloud TPU.
+We are excited that `tpu-top` was part of the TorchTPU demos at PyTorch Conference and TorchTPU Dev Day 2026 (thanks to [@RobMulla](https://github.com/RobMulla)). The demos served PyTorch models with SGLang and vLLM on a Cloud TPU.
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/events/torchtpu-booth-sglang.jpg" alt="tpu-top next to the SGLang demo at the TorchTPU booth" width="45%">
