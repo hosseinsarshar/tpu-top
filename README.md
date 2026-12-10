@@ -126,3 +126,14 @@ To validate changes, run the unit tests:
 python -m unittest discover tests
 ```
 (Note: If testing inside a GKE container, ensure dependencies are installed in your target environment).
+
+## tpu-top at Conferences
+
+We are excited that `tpu-top` was part of the TorchTPU demos at PyTorch Conference and TorchTPU Dev Day 2026. The demos served PyTorch models with SGLang and vLLM on a Cloud TPU.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/events/torchtpu-booth-sglang.jpg" alt="tpu-top next to the SGLang demo at the TorchTPU booth" width="45%">
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/events/torchtpu-booth-vllm.jpg" alt="tpu-top next to the vLLM demo at the TorchTPU booth" width="45%">
+</p>
+<p align="center"><em>Left: the SGLang demo. Right: the vLLM demo.</em></p>
