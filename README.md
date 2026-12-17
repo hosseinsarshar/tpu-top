@@ -132,6 +132,11 @@ python -m unittest discover tests
 We are excited that `tpu-top` was part of the TorchTPU demos at NeurIPS, PyTorch Conference and TorchTPU Dev Day 2026 (thanks to [@RobMulla](https://github.com/RobMulla)) and several workshops and tutorials.
 
 <p align="center">
+<img width="1758" height="795" alt="TorchTPU Dev Day - tpu-top" src="https://github.com/user-attachments/assets/fb498cab-eccd-4f59-ba52-1d26b920bcab" />
+</p>
+<p align="center"><a href="https://youtu.be/HaWelheJT-8?si=JIBX0YZdFdYD9U9Y&t=1111" target="_blank" rel="noopener noreferrer">TorchTPU Dev Day</a></p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/events/torchtpu-booth-sglang.jpg" alt="tpu-top next to the SGLang demo at the TorchTPU booth" width="45%">
   &nbsp;&nbsp;
   <img src="https://raw.githubusercontent.com/hosseinsarshar/tpu-top/refs/heads/main/images/events/torchtpu-booth-vllm.jpg" alt="tpu-top next to the vLLM demo at the TorchTPU booth" width="45%">
